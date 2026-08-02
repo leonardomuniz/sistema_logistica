@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("v1/api/users")
 @RequiredArgsConstructor
 public class UserController {
-    private CreateUserInteractor createUserInteractor;
+    private final CreateUserInteractor createUserInteractor;
 
     @PostMapping
     public void create(@RequestBody CreateUserRequest userDomainObj) {

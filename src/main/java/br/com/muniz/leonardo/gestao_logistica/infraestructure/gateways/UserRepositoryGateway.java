@@ -8,7 +8,7 @@ import br.com.muniz.leonardo.gestao_logistica.infraestructure.persistences.repos
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
-public class UserRepositoryGateways implements UserGateway {
+public class UserRepositoryGateway implements UserGateway {
     private final UserRepository userRepository;
 
     @Override

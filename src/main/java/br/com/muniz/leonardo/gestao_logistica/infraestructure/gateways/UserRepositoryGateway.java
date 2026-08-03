@@ -8,6 +8,7 @@ import br.com.muniz.leonardo.gestao_logistica.infraestructure.persistences.repos
 import lombok.AllArgsConstructor;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @AllArgsConstructor
 public class UserRepositoryGateway implements UserGateway {
@@ -16,6 +17,19 @@ public class UserRepositoryGateway implements UserGateway {
     @Override
     public Optional<User> findByEmail(String email) {
         Optional<UserEntity> user = userRepository.findByEmail(email);
+
+        if (user.isPresent()) {
+            User domainObj = UserEntityMapper.toDomainObj(user.get());
+
+            return Optional.of(domainObj);
+        }
+
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<User> findById(UUID id) {
+        Optional<UserEntity> user = userRepository.findById(id);
 
         if (user.isPresent()) {
             User domainObj = UserEntityMapper.toDomainObj(user.get());

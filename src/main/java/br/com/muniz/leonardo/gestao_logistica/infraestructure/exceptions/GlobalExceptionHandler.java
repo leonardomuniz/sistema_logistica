@@ -1,6 +1,7 @@
 package br.com.muniz.leonardo.gestao_logistica.infraestructure.exceptions;
 
 import br.com.muniz.leonardo.gestao_logistica.domain.exceptions.UserAlreadyExistsException;
+import br.com.muniz.leonardo.gestao_logistica.domain.exceptions.UserNotFoundedException;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.response.ApiResponse;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.utils.ResponseUtil;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,6 +13,19 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiResponse<Object>> handleGenericException(HttpServletRequest request) {
+        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
+
+        ApiResponse<Object> response = ResponseUtil.error(
+                "Internal Server Error.",
+                "Unexpected Error. Try Again latter.",
+                request.getRequestURI(),
+                status.value()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
 
     @ExceptionHandler(UserAlreadyExistsException.class)
     public ResponseEntity<ApiResponse<Object>> handleUserAlreadyExistsException(
@@ -28,5 +42,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         );
 
         return new ResponseEntity<>(response, status);
+    };
+
+    @ExceptionHandler(UserNotFoundedException.class)
+    public ResponseEntity<ApiResponse<Object>> handleNotFoundException(UserNotFoundedException exception, HttpServletRequest request) {
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        ApiResponse<Object> response = ResponseUtil.error(
+                exception.getMessage(),
+                "User not founded.",
+                request.getRequestURI(),
+                status.value()
+        );
+
+        return ResponseEntity.status(status).body(response);
     }
+
 }

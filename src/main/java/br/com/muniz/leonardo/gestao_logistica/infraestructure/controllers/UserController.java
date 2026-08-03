@@ -5,10 +5,8 @@ import br.com.muniz.leonardo.gestao_logistica.domain.entities.User;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.CreateUserRequest;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.mappers.UserDTOMapper;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("v1/api/users")
@@ -17,6 +15,7 @@ public class UserController {
     private final CreateUserInteractor createUserInteractor;
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public void create(@RequestBody CreateUserRequest userDomainObj) {
         User domainObj = UserDTOMapper.toUser(userDomainObj);
         createUserInteractor.execute(domainObj);

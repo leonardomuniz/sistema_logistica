@@ -10,7 +10,6 @@ import java.util.UUID;
 @Table(name = "USERS")
 @AllArgsConstructor
 @NoArgsConstructor
-@RequiredArgsConstructor
 @Getter
 @Setter
 @Builder
@@ -29,6 +28,7 @@ public class UserEntity {
     private String password;
 
     @Enumerated(EnumType.STRING)
-    private UserRoles role = UserRoles.ROLE_DRIVER;
+    @Column(nullable = false)
+    private UserRoles role;
 
 }

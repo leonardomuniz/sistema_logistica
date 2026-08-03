@@ -7,9 +7,24 @@ import br.com.muniz.leonardo.gestao_logistica.infraestructure.persistences.entit
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.persistences.repositories.UserRepository;
 import lombok.AllArgsConstructor;
 
+import java.util.Optional;
+
 @AllArgsConstructor
 public class UserRepositoryGateway implements UserGateway {
     private final UserRepository userRepository;
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        Optional<UserEntity> user = userRepository.findByEmail(email);
+
+        if (user.isPresent()) {
+            User domainObj = UserEntityMapper.toDomainObj(user.get());
+
+            return Optional.of(domainObj);
+        }
+
+        return Optional.empty();
+    }
 
     @Override
     public void create(User userDomainObj) {

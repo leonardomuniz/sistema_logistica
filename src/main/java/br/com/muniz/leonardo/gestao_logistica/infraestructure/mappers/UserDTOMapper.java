@@ -3,6 +3,10 @@ package br.com.muniz.leonardo.gestao_logistica.infraestructure.mappers;
 import br.com.muniz.leonardo.gestao_logistica.domain.entities.User;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.CreateUserRequest;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.FindUserResponse;
+import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.ListUserResponse;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserDTOMapper {
     public static User toUser(CreateUserRequest request) {
@@ -17,5 +21,9 @@ public class UserDTOMapper {
 
     public static FindUserResponse toFindUserResponse(User user) {
         return new FindUserResponse(user.id(), user.name(), user.email(), user.role());
+    }
+
+    public static List<ListUserResponse> toListUserResponse(List<User> list) {
+        return list.stream().map((user -> new ListUserResponse(user.id(), user.name(), user.email(), user.role()))).toList();
     }
 }

@@ -2,20 +2,23 @@ package br.com.muniz.leonardo.gestao_logistica.infraestructure.controllers;
 
 import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.CreateUserInteractor;
 import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.FindByIdUserInteractor;
+import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.ListUserInteractor;
 import br.com.muniz.leonardo.gestao_logistica.domain.entities.User;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.response.ApiResponse;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.CreateUserRequest;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.FindUserResponse;
+import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.ListUserResponse;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.mappers.UserDTOMapper;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.utils.ResponseUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
-import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -24,6 +27,7 @@ import java.util.UUID;
 public class UserController {
     private final CreateUserInteractor createUserInteractor;
     private final FindByIdUserInteractor findByIdUserInteractor;
+    private final ListUserInteractor listUserInteractor;
 
     @PostMapping
     public ResponseEntity<ApiResponse<Object>> create(@Valid @RequestBody CreateUserRequest userDomainObj, HttpServletRequest servletRequest) {
@@ -55,6 +59,22 @@ public class UserController {
         );
 
         return new ResponseEntity<>(response, status);
+    }
 
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<ListUserResponse>>> getAllUsers(Pageable pageable, HttpServletRequest servletRequest) {
+        List<User> listUser = listUserInteractor.execute(pageable.getPageNumber(), pageable.getPageSize());
+
+        List<ListUserResponse> dtoResponse = UserDTOMapper.toListUserResponse(listUser);
+
+        HttpStatus status = HttpStatus.OK;
+        ApiResponse<List<ListUserResponse>> response = ResponseUtil.success(
+                dtoResponse,
+                "List founded with success",
+                servletRequest.getRequestURI(),
+                status.value()
+        );
+
+        return new ResponseEntity<>(response, status);
     }
 }

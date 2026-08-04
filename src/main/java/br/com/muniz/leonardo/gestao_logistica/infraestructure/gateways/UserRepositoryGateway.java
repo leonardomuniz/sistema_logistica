@@ -53,4 +53,10 @@ public class UserRepositoryGateway implements UserGateway {
         UserEntity userEntity = UserEntityMapper.toEntity(userDomainObj);
         userRepository.save(userEntity);
     }
+
+    @Override
+    public void save(User userDomainObj) {
+        UserEntity userEntity = UserEntityMapper.toEntity(userDomainObj);
+        userRepository.save(userEntity);
+    }
 }

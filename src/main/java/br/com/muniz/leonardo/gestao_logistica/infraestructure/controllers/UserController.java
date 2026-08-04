@@ -3,11 +3,13 @@ package br.com.muniz.leonardo.gestao_logistica.infraestructure.controllers;
 import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.CreateUserInteractor;
 import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.FindByIdUserInteractor;
 import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.ListUserInteractor;
+import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.UpdateUserInteractor;
 import br.com.muniz.leonardo.gestao_logistica.domain.entities.User;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.response.ApiResponse;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.CreateUserRequest;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.FindUserResponse;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.ListUserResponse;
+import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.UpdateUserRequest;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.mappers.UserDTOMapper;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.utils.ResponseUtil;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,6 +30,7 @@ public class UserController {
     private final CreateUserInteractor createUserInteractor;
     private final FindByIdUserInteractor findByIdUserInteractor;
     private final ListUserInteractor listUserInteractor;
+    private final UpdateUserInteractor updateUserInteractor;
 
     @PostMapping
     public ResponseEntity<ApiResponse<Object>> create(@Valid @RequestBody CreateUserRequest userDomainObj, HttpServletRequest servletRequest) {
@@ -71,6 +74,26 @@ public class UserController {
         ApiResponse<List<ListUserResponse>> response = ResponseUtil.success(
                 dtoResponse,
                 "List founded with success",
+                servletRequest.getRequestURI(),
+                status.value()
+        );
+
+        return new ResponseEntity<>(response, status);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ApiResponse<Object>> update(
+            @Valid @PathVariable UUID id,
+            @RequestBody UpdateUserRequest userDomainObj,
+            HttpServletRequest servletRequest
+    ) {
+        User domainObj = UserDTOMapper.toUpdatedUser(userDomainObj, id);
+        updateUserInteractor.execute(id, domainObj);
+
+        HttpStatus status = HttpStatus.OK;
+        ApiResponse<Object> response = ResponseUtil.success(
+                null,
+                "user updated with success",
                 servletRequest.getRequestURI(),
                 status.value()
         );

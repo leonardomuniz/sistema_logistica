@@ -4,6 +4,7 @@ import br.com.muniz.leonardo.gestao_logistica.application.gatteways.UserGateway;
 import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.CreateUserInteractor;
 import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.FindByIdUserInteractor;
 import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.ListUserInteractor;
+import br.com.muniz.leonardo.gestao_logistica.application.useCases.user.UpdateUserInteractor;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.gateways.UserRepositoryGateway;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.persistences.repositories.UserRepository;
 import org.springframework.context.annotation.Bean;
@@ -22,6 +23,9 @@ public class UserConfig {
 
     @Bean
     ListUserInteractor listUserInteractor(UserGateway userGateway) { return new ListUserInteractor(userGateway); }
+
+    @Bean
+    UpdateUserInteractor updateUserInteractor(UserGateway userGateway) { return new UpdateUserInteractor(userGateway); }
 
     @Bean
     UserGateway userGateway(UserRepository userRepository) {

@@ -6,8 +6,8 @@ import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.FindUse
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.ListUserResponse;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.UpdateUserRequest;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class UserDTOMapper {
     public static User toUser(CreateUserRequest request) {
@@ -25,6 +25,16 @@ public class UserDTOMapper {
     }
 
     public static List<ListUserResponse> toListUserResponse(List<User> list) {
-        return list.stream().map((user -> new ListUserResponse(user.id(), user.name(), user.email(), user.role()))).toList();
+        return list.stream().map((user -> new ListUserResponse(user.getId(), user.getName(), user.getEmail(), user.getRole()))).toList();
+    }
+
+    public static User toUpdatedUser(UpdateUserRequest request, UUID id) {
+        return new User(
+                id,
+                request.name(),
+                request.email(),
+                request.password(),
+                request.role()
+        );
     }
 }

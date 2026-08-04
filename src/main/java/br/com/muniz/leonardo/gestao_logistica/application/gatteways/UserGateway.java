@@ -11,4 +11,5 @@ public interface UserGateway {
     Optional<User> findById(UUID id);
     List<User> findAll(int  page, int size);
     void create(User user);
+    void save(User user);
 }

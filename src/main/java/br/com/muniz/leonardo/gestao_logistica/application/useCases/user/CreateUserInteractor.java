@@ -14,10 +14,10 @@ public class CreateUserInteractor {
     }
 
     public void execute(User user) {
-        Optional<User> response = userGateway.findByEmail(user.email());
+        Optional<User> response = userGateway.findByEmail(user.getEmail());
 
         if (response.isPresent()) {
-            throw new UserAlreadyExistsException("User with email " + user.email() + " already exists");
+            throw new UserAlreadyExistsException("User with email " + user.getEmail() + " already exists");
         };
 
         this.userGateway.create(user);

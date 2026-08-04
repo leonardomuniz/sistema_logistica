@@ -39,12 +39,12 @@ class CreateUserInteractorTest {
                 UserRoles.ROLE_DRIVER
         );
 
-        when(userGateway.findByEmail(user.email())).thenReturn(Optional.empty());
+        when(userGateway.findByEmail(user.getEmail())).thenReturn(Optional.empty());
         // Act
         createUserInteractor.execute(user);
 
         // Assert
-        verify(userGateway, times(1)).findByEmail(user.email());
+        verify(userGateway, times(1)).findByEmail(user.getEmail());
         verify(userGateway, times(1)).create(user);
     }
 
@@ -61,14 +61,14 @@ class CreateUserInteractorTest {
                 UserRoles.ROLE_DRIVER
         );
 
-        when(userGateway.findByEmail(user.email())).thenReturn(Optional.of(user));
+        when(userGateway.findByEmail(user.getEmail())).thenReturn(Optional.of(user));
 
         //Act & Assert
         UserAlreadyExistsException exception = assertThrows(UserAlreadyExistsException.class, () -> createUserInteractor.execute(user));
 
-        assertEquals("User with email " + user.email() + " already exists", exception.getMessage());
+        assertEquals("User with email " + user.getEmail() + " already exists", exception.getMessage());
 
-        verify(userGateway, times(1)).findByEmail(user.email());
+        verify(userGateway, times(1)).findByEmail(user.getEmail());
         verify(userGateway, never()).create(any(User.class));
 
     }

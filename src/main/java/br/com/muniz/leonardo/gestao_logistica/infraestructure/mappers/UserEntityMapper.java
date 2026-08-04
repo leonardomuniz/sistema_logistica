@@ -6,11 +6,11 @@ import br.com.muniz.leonardo.gestao_logistica.infraestructure.persistences.entit
 public class UserEntityMapper {
     public static UserEntity toEntity(User userDomainObj) {
         return UserEntity.builder()
-                .id(userDomainObj.id())
-                .email(userDomainObj.email())
-                .name(userDomainObj.name())
-                .password(userDomainObj.password())
-                .role(userDomainObj.role())
+                .id(userDomainObj.getId())
+                .email(userDomainObj.getEmail())
+                .name(userDomainObj.getName())
+                .password(userDomainObj.getPassword())
+                .role(userDomainObj.getRole())
                 .build();
     };
 

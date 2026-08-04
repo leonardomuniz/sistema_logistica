@@ -4,6 +4,7 @@ import br.com.muniz.leonardo.gestao_logistica.domain.entities.User;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.CreateUserRequest;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.FindUserResponse;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.ListUserResponse;
+import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.users.UpdateUserRequest;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,7 @@ public class UserDTOMapper {
     }
 
     public static FindUserResponse toFindUserResponse(User user) {
-        return new FindUserResponse(user.id(), user.name(), user.email(), user.role());
+        return new FindUserResponse(user.getId(), user.getName(), user.getEmail(), user.getRole());
     }
 
     public static List<ListUserResponse> toListUserResponse(List<User> list) {

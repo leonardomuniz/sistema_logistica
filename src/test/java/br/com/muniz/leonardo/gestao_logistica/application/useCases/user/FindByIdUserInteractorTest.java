@@ -39,14 +39,14 @@ class FindByIdUserInteractorTest {
                 UserRoles.ROLE_DRIVER
         );
 
-        when(userGateway.findById(user.id())).thenReturn(Optional.of(user));
+        when(userGateway.findById(user.getId())).thenReturn(Optional.of(user));
 
         // Act
         User response = findByIdUserInteractor.execute(uuid);
 
         // Assert
         assertEquals(user, response);
-        verify(userGateway, times(1)).findById(user.id());
+        verify(userGateway, times(1)).findById(user.getId());
     }
 
     @Test
@@ -62,13 +62,13 @@ class FindByIdUserInteractorTest {
                 UserRoles.ROLE_DRIVER
         );
 
-        when(userGateway.findById(user.id())).thenReturn(Optional.empty());
+        when(userGateway.findById(user.getId())).thenReturn(Optional.empty());
 
         // Act & Assert
         UserNotFoundedException exception = assertThrows(UserNotFoundedException.class, () -> findByIdUserInteractor.execute(uuid));
 
         assertEquals("User not founded", exception.getMessage());
 
-        verify(userGateway, times(1)).findById(user.id());
+        verify(userGateway, times(1)).findById(user.getId());
     }
 }

@@ -2,7 +2,10 @@ package br.com.muniz.leonardo.gestao_logistica.domain.entities;
 
 import br.com.muniz.leonardo.gestao_logistica.domain.enums.DriverStatus;
 
+import java.util.UUID;
+
 public class Driver {
+    private UUID id;
     private String name;
     private Integer cnh;
     private String plate;
@@ -11,11 +14,20 @@ public class Driver {
     public Driver() {
     }
 
-    public Driver(String name, Integer cnh, String plate, DriverStatus status) {
+    public Driver(UUID id, String name, Integer cnh, String plate, DriverStatus status) {
+        this.id = id;
         this.name = name;
         this.cnh = cnh;
         this.plate = plate;
         this.status = status;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
     }
 
     public String getName() {

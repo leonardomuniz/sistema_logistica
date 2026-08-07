@@ -22,7 +22,7 @@ public class DeleteDriverInteractor {
 
         if (driver.getStatus() == DriverStatus.INACTIVE) {
             throw new DriverAlreadyInactiveException("Driver with id " + id + " is already inactive");
-        };
+        }
 
         driver.setStatus(DriverStatus.INACTIVE);
 

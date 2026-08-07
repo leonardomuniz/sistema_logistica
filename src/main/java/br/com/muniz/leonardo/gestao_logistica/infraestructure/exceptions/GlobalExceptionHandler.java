@@ -41,7 +41,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         );
 
         return new ResponseEntity<>(response, status);
-    };
+    }
 
     @ExceptionHandler(UserNotFoundedException.class)
     public ResponseEntity<ApiResponse<Object>> handleUserNotFoundException(UserNotFoundedException exception, HttpServletRequest request) {
@@ -86,7 +86,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         );
 
         return new ResponseEntity<>(response, status);
-    };
+    }
 
     @ExceptionHandler(PlateAlreadyExistsException.class)
     public ResponseEntity<ApiResponse<Object>> handlePlateAlreadyExistsException(
@@ -103,7 +103,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         );
 
         return new ResponseEntity<>(response, status);
-    };
+    }
 
     @ExceptionHandler(DriverAlreadyInactiveException.class)
     public ResponseEntity<ApiResponse<Object>> handleDriverAlreadyInactiveException(
@@ -120,6 +120,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         );
 
         return new ResponseEntity<>(response, status);
-    };
+    }
 
 }

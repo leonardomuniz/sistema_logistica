@@ -1,7 +1,6 @@
 package br.com.muniz.leonardo.gestao_logistica.infraestructure.exceptions;
 
-import br.com.muniz.leonardo.gestao_logistica.domain.exceptions.UserAlreadyExistsException;
-import br.com.muniz.leonardo.gestao_logistica.domain.exceptions.UserNotFoundedException;
+import br.com.muniz.leonardo.gestao_logistica.domain.exceptions.*;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.DTOs.response.ApiResponse;
 import br.com.muniz.leonardo.gestao_logistica.infraestructure.utils.ResponseUtil;
 import jakarta.servlet.http.HttpServletRequest;
@@ -45,7 +44,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     };
 
     @ExceptionHandler(UserNotFoundedException.class)
-    public ResponseEntity<ApiResponse<Object>> handleNotFoundException(UserNotFoundedException exception, HttpServletRequest request) {
+    public ResponseEntity<ApiResponse<Object>> handleUserNotFoundException(UserNotFoundedException exception, HttpServletRequest request) {
         HttpStatus status = HttpStatus.NOT_FOUND;
 
         ApiResponse<Object> response = ResponseUtil.error(
@@ -57,5 +56,70 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
         return ResponseEntity.status(status).body(response);
     }
+
+    @ExceptionHandler(DriverNotFoundedException.class)
+    public ResponseEntity<ApiResponse<Object>> handleDriverNotFoundException(DriverNotFoundedException exception, HttpServletRequest request) {
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        ApiResponse<Object> response = ResponseUtil.error(
+                exception.getMessage(),
+                "Driver not founded.",
+                request.getRequestURI(),
+                status.value()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(CnhAlreadyExistsException.class)
+    public ResponseEntity<ApiResponse<Object>> handleCnhAlreadyExistsException(
+            CnhAlreadyExistsException ex,
+            HttpServletRequest request
+    ) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+
+        ApiResponse<Object> response = ResponseUtil.error(
+                ex.getMessage(),
+                "CNH already in data base",
+                request.getRequestURI(),
+                status.value()
+        );
+
+        return new ResponseEntity<>(response, status);
+    };
+
+    @ExceptionHandler(PlateAlreadyExistsException.class)
+    public ResponseEntity<ApiResponse<Object>> handlePlateAlreadyExistsException(
+            PlateAlreadyExistsException ex,
+            HttpServletRequest request
+    ) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+
+        ApiResponse<Object> response = ResponseUtil.error(
+                ex.getMessage(),
+                "Plate already in data base",
+                request.getRequestURI(),
+                status.value()
+        );
+
+        return new ResponseEntity<>(response, status);
+    };
+
+    @ExceptionHandler(DriverAlreadyInactiveException.class)
+    public ResponseEntity<ApiResponse<Object>> handleDriverAlreadyInactiveException(
+            DriverAlreadyInactiveException ex,
+            HttpServletRequest request
+    ) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+
+        ApiResponse<Object> response = ResponseUtil.error(
+                ex.getMessage(),
+                "Driver already inactive",
+                request.getRequestURI(),
+                status.value()
+        );
+
+        return new ResponseEntity<>(response, status);
+    };
 
 }

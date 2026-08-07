@@ -11,4 +11,6 @@ public interface DriverGateway {
     List<Driver> findAll(int  page, int size);
     void create(Driver driver);
     void save(Driver driver);
+    Optional<Driver> findByCnh(Integer cnh);
+    Optional<Driver> findByPlate(String plate);
 }

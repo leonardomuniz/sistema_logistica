@@ -48,4 +48,30 @@ public class DriverRepositoryGateway implements DriverGateway {
         DriverEntity driverEntity = DriverEntityMapper.toEntity(driverDomainObj);
         driverRepository.save(driverEntity);
     }
+
+    @Override
+    public Optional<Driver> findByCnh(Integer cnh) {
+        Optional<DriverEntity> driver = driverRepository.findByCnh(cnh);
+
+        if (driver.isPresent()) {
+            Driver domainObj = DriverEntityMapper.toDomainObj(driver.get());
+
+            return Optional.of(domainObj);
+        }
+
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Driver> findByPlate(String plate) {
+        Optional<DriverEntity> driver = driverRepository.findByPlate(plate);
+
+        if (driver.isPresent()) {
+            Driver domainObj = DriverEntityMapper.toDomainObj(driver.get());
+
+            return Optional.of(domainObj);
+        }
+
+        return Optional.empty();
+    }
 }

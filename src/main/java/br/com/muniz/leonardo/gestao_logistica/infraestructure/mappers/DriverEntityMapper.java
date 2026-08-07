@@ -12,6 +12,7 @@ public class DriverEntityMapper {
                 .cnh(driverDomainObj.getCnh())
                 .plate(driverDomainObj.getPlate())
                 .status(driverDomainObj.getStatus())
+                .user(driverDomainObj.getUser() != null ? UserEntityMapper.toEntity(driverDomainObj.getUser()) : null)
                 .build();
     }
 
@@ -21,7 +22,8 @@ public class DriverEntityMapper {
                 driverEntity.getName(),
                 driverEntity.getCnh(),
                 driverEntity.getPlate(),
-                driverEntity.getStatus()
+                driverEntity.getStatus(),
+                driverEntity.getUser() != null ? UserEntityMapper.toDomainObj(driverEntity.getUser()) : null
         );
     }
 }

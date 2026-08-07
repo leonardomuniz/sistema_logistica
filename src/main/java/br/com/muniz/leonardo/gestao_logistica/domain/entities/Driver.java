@@ -10,16 +10,18 @@ public class Driver {
     private Integer cnh;
     private String plate;
     private DriverStatus status;
+    private User user;
 
     public Driver() {
     }
 
-    public Driver(UUID id, String name, Integer cnh, String plate, DriverStatus status) {
+    public Driver(UUID id, String name, Integer cnh, String plate, DriverStatus status, User user) {
         this.id = id;
         this.name = name;
         this.cnh = cnh;
         this.plate = plate;
         this.status = status;
+        this.user = user;
     }
 
     public UUID getId() {
@@ -60,5 +62,13 @@ public class Driver {
 
     public void setStatus(DriverStatus status) {
         this.status = status;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

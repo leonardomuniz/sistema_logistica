@@ -31,4 +31,7 @@ public class UserEntity {
     @Column(nullable = false)
     private UserRoles role;
 
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private DriverEntity driver;
+
 }
